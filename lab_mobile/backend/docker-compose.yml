@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: petcare
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-petcare}
+      POSTGRES_DB: petcare
+      TZ: UTC
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # schema.sql tự chạy ở lần khởi tạo đầu tiên
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U petcare -d petcare"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://petcare:${POSTGRES_PASSWORD:-petcare}@db:5432/petcare
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      DEV_SHOW_OTP: ${DEV_SHOW_OTP:-true}
+    volumes:
+      - uploads:/app/uploads
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
+  uploads:

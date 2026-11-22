@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Lab01 Layouts</string>
+
+    <!-- Dùng cho bài thực hành 2 (RelativeLayout) và 3 (ConstraintLayout) -->
+    <string name="sign_in">Sign in</string>
+    <string name="username">Username: </string>
+    <string name="password">Password: </string>
+    <string name="signup">Sign up</string>
+    <string name="sign_in_via_facebook">Sign in via Facebook</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#0F8B8D</color>
+    <color name="primary_dark">#0A6466</color>
+    <color name="primary_container">#CDEFEF</color>
+    <color name="secondary">#F28C28</color>
+    <color name="secondary_container">#FFE3C7</color>
+    <color name="background">#F6F8F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1B2B2C</color>
+    <color name="text_secondary">#5F6F70</color>
+    <color name="divider">#E3E8E8</color>
+
+    <!-- Màu trạng thái lịch hẹn -->
+    <color name="status_pending">#F5A623</color>
+    <color name="status_confirmed">#1E88E5</color>
+    <color name="status_completed">#2E7D32</color>
+    <color name="status_cancelled">#9E9E9E</color>
+    <color name="status_rejected">#D32F2F</color>
+    <color name="white">#FFFFFF</color>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Giao diện cho 1 DÒNG (1 nhân viên) trong ListView / RecyclerView.
+     Gồm: tên (chiếm hết phần còn lại nhờ weight=1), chữ "Staff", icon manager (mặc định GONE). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/item_employee_ll_parent"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="60dp"
+    android:orientation="horizontal"
+    android:paddingLeft="@dimen/margin_basex2"
+    android:paddingRight="@dimen/margin_basex2">
+
+    <TextView
+        android:id="@+id/item_employee_tv_fullname"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:singleLine="true" />
+
+    <TextView
+        android:id="@+id/item_employee_tv_position"
+        android:layout_width="50dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:singleLine="true" />
+
+    <ImageView
+        android:id="@+id/item_employee_iv_manager"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_gravity="center_vertical"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_manager"
+        android:visibility="gone" />
+</LinearLayout>

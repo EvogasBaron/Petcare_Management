@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PetCare</string>
+    <string name="app_slogan">Chăm sóc thú cưng thông minh</string>
+
+    <string name="login">Đăng nhập</string>
+    <string name="register">Đăng ký</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="email">Email</string>
+    <string name="password">Mật khẩu</string>
+    <string name="full_name">Họ và tên</string>
+    <string name="phone">Số điện thoại</string>
+    <string name="no_account">Chưa có tài khoản? Đăng ký</string>
+    <string name="role_user">Người nuôi thú cưng</string>
+    <string name="role_clinic">Phòng khám thú y</string>
+    <string name="demo_accounts">Tài khoản demo (mật khẩu 123456):\nuser@petcare.vn · clinic1@petcare.vn</string>
+
+    <string name="tab_home">Trang chủ</string>
+    <string name="tab_pets">Thú cưng</string>
+    <string name="tab_clinics">Phòng khám</string>
+    <string name="tab_appointments">Lịch hẹn</string>
+    <string name="tab_account">Tài khoản</string>
+
+    <string name="add_pet">Thêm thú cưng</string>
+    <string name="edit_pet">Sửa thú cưng</string>
+    <string name="pet_name">Tên thú cưng</string>
+    <string name="breed">Giống</string>
+    <string name="birth_date">Ngày sinh</string>
+    <string name="note">Ghi chú</string>
+    <string name="save">Lưu</string>
+    <string name="delete">Xóa</string>
+    <string name="dog">Chó</string>
+    <string name="cat">Mèo</string>
+    <string name="other">Khác</string>
+    <string name="male">Đực</string>
+    <string name="female">Cái</string>
+    <string name="unknown">Chưa rõ</string>
+
+    <string name="book_appointment">Đặt lịch khám</string>
+    <string name="any_doctor">Bác sĩ bất kỳ (hệ thống tự phân công)</string>
+    <string name="confirm_booking">Xác nhận đặt lịch</string>
+    <string name="search_clinic">Tìm phòng khám…</string>
+
+    <string name="empty_pets">Chưa có thú cưng nào.\nBấm + để thêm.</string>
+    <string name="empty_appointments">Chưa có lịch hẹn nào</string>
+    <string name="empty_slots">Ngày này không còn khung giờ trống</string>
+    <string name="network_error">Không kết nối được máy chủ</string>
+</resources>

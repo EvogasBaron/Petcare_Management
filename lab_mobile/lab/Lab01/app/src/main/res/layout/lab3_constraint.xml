@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THỰC HÀNH 3 – Làm lại bài 2 (bản đã sửa) bằng ConstraintLayout.
+     Quy tắc: mỗi view cần ít nhất 1 ràng buộc NGANG + 1 ràng buộc DỌC, nếu không sẽ bị dồn lên góc (0,0).
+     Bảng đổi tương đương RelativeLayout → ConstraintLayout:
+       layout_centerHorizontal      → Start_toStartOf=parent + End_toEndOf=parent
+       layout_below="@id/x"         → Top_toBottomOf="@id/x"
+       layout_above="@id/x"         → Bottom_toTopOf="@id/x"
+       layout_toRightOf="@id/x"     → Start_toEndOf="@id/x"
+       layout_alignParentRight      → End_toEndOf=parent
+       layout_alignParentBottom     → Bottom_toBottomOf=parent
+       layout_alignTop / căn chữ    → Baseline_toBaselineOf (căn theo dòng chữ, đẹp hơn)
+       match_parent (giữa 2 ràng buộc) → 0dp (= match_constraint) -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingLeft="16dp"
+    android:paddingRight="16dp">
+
+    <!-- Tiêu đề: căn giữa ngang, cách trên 20dp -->
+    <TextView
+        android:id="@+id/tv_sign_in"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_basex4"
+        android:text="@string/sign_in"
+        android:textAllCaps="true"
+        android:textSize="@dimen/text_large"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Nhãn Username: sát trái, căn cùng dòng chữ với ô nhập -->
+    <TextView
+        android:id="@+id/tv_user_name"
+        android:layout_width="100dp"
+        android:layout_height="wrap_content"
+        android:text="@string/username"
+        app:layout_constraintBaseline_toBaselineOf="@+id/et_username"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Ô nhập Username: từ bên phải nhãn tới mép phải (0dp = giãn theo ràng buộc) -->
+    <EditText
+        android:id="@+id/et_username"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_basex4"
+        android:hint="name@gmail.com"
+        android:inputType="textEmailAddress"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/tv_user_name"
+        app:layout_constraintTop_toBottomOf="@+id/tv_sign_in" />
+
+    <TextView
+        android:id="@+id/tv_password"
+        android:layout_width="100dp"
+        android:layout_height="wrap_content"
+        android:text="@string/password"
+        app:layout_constraintBaseline_toBaselineOf="@+id/et_password"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <EditText
+        android:id="@+id/et_password"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_base"
+        android:hint="******"
+        android:inputType="textPassword"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/tv_password"
+        app:layout_constraintTop_toBottomOf="@+id/et_username" />
+
+    <!-- SỬA: Nút Sign in dời xuống DƯỚI nút Sign up, dính đáy, căn GIỮA ngang
+         (trước đây: Top_toBottomOf et_password + End_toEndOf parent = dưới ô mật khẩu, sát phải) -->
+    <Button
+        android:id="@+id/btn_sign_in"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/margin_basex2"
+        android:padding="@dimen/margin_base"
+        android:text="@string/sign_in"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- SỬA: Nút Sign up nằm ngay TRÊN nút Sign in (trước đây dính đáy parent) -->
+    <Button
+        android:id="@+id/btn_sign_up"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/signup"
+        app:layout_constraintBottom_toTopOf="@+id/btn_sign_in"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Nút Facebook: ngay trên nút Sign up -->
+    <Button
+        android:id="@+id/btn_sign_in_facebook"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/sign_in_via_facebook"
+        app:layout_constraintBottom_toTopOf="@+id/btn_sign_up"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

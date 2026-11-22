@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Lab03 Broadcast</string>
+
+    <!-- Bài 1 -->
+    <string name="you_have_a_new_message">Hey! You have a new message</string>
+    <string name="waiting_for_sms">Đang chờ tin nhắn đến…\n(Emulator: dấu ⋮ → Phone → gửi SMS)</string>
+
+    <!-- Bài 2 (tài liệu viết sai chính tả "conneted", giữ nguyên tên) -->
+    <string name="power_conneted">Power connected</string>
+    <string name="power_disconnected">Power disconnected</string>
+
+    <!-- Bài 4 -->
+    <string name="i_am_safe_and_well">I am Safe and Well</string>
+    <string name="mayday">MAYDAY! MAYDAY! MAYDAY!</string>
+    <string name="auto_response">Auto Response</string>
+    <string name="i_am_safe_and_well_worry_not">I am safe and well. Worry not!</string>
+    <string name="tell_my_mother_i_love_her">Tell my mother I love her.</string>
+    <string name="are_you_ok">Are you OK?</string>
+    <string name="these_people_want_to_know_if_u_are_ok">These people want to know if you\'re ok</string>
+</resources>

@@ -1,0 +1,23 @@
+<!-- Icon "manager" (người mặc vest) vẽ bằng vector, thay cho file ic_manager.png trong tài liệu -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- đầu -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M24,4a9,10 0,1 1,0 20a9,10 0,1 1,0 -20z" />
+    <!-- thân áo vest -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M6,46c0,-10 6,-18 18,-18c12,0 18,8 18,18z" />
+    <!-- cổ áo trắng -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18,29l6,8l6,-8l-3,-1l-3,4l-3,-4z" />
+    <!-- cà vạt -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M23,33h2l1,3l-2,8l-2,-8z" />
+</vector>

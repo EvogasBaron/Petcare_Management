@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dùng chung cho Trường hợp 4 (ListView) và Bài 7 (RecyclerView):
+     phần form nhập nằm trong layout_employee_form.xml và được <include> vào. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/layout_employee_form" />
+
+    <ListView
+        android:id="@+id/lv_employee"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:divider="@null" />
+</LinearLayout>

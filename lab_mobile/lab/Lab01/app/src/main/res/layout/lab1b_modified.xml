@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THỰC HÀNH 1b – BẢN ĐÃ SỬA theo hình yêu cầu.
+     Chỉ thay ô XANH LÁ (color2) của bản gốc bằng 1 LinearLayout ngang gồm:
+        ┌──────┬──────┐
+        │ cyan │ mag- │   magenta rộng = 1/2 ô xanh dương bên dưới
+        ├──────┤ enta │
+        │white │      │
+        └──────┴──────┘
+     Tỉ lệ ngang cột (cyan/white) : magenta = 1 : 1 (layout_weight 1 và 1).
+
+     Cây layout:
+     LinearLayout (vertical)
+      ├── đen (weight 1)
+      └── LinearLayout ngang (weight 2)
+           ├── cột trái (vertical, weight 1)
+           │    ├── LinearLayout ngang (weight 1)   ← THÊM MỚI, thay cho ô xanh lá
+           │    │    ├── LinearLayout dọc (weight 1)
+           │    │    │    ├── cyan  (weight 1)
+           │    │    │    └── white (weight 1)
+           │    │    └── magenta (weight 1)
+           │    └── xanh dương (weight 1)
+           └── đỏ (weight 1)
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Hàng trên: đen, chiếm 1/3 chiều cao -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/color0"
+        android:orientation="horizontal" />
+
+    <!-- Hàng dưới: chiếm 2/3 chiều cao -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        android:orientation="horizontal">
+
+        <!-- Cột trái -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- PHẦN SỬA: thay ô xanh lá bằng khối cyan/white + magenta -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:background="@color/color6"
+                        android:orientation="horizontal" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:background="@color/color7"
+                        android:orientation="horizontal" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@color/color5"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- Xanh dương: giữ nguyên như bản gốc -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@color/color3"
+                android:orientation="horizontal" />
+        </LinearLayout>
+
+        <!-- Cột phải: đỏ, giữ nguyên như bản gốc -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@color/color1"
+            android:orientation="vertical" />
+    </LinearLayout>
+</LinearLayout>

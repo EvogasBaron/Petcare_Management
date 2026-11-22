@@ -1,0 +1,23 @@
+# Node
+node_modules/
+backend/uploads/*
+!backend/uploads/.gitkeep
+.env
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+*.iml
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# OS / editor
+.DS_Store
+Thumbs.db
+~$*

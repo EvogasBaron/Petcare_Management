@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TableLayout: mỗi TableRow là 1 hàng, mỗi View con của TableRow là 1 ô (cột).
+     stretchColumns="1": cột số 1 (đếm từ 0) được kéo giãn chiếm phần còn lại. -->
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:stretchColumns="1">
+
+    <TableRow>
+        <TextView
+            android:padding="3dip"
+            android:text="Open…" />
+        <TextView
+            android:gravity="right"
+            android:padding="3dip"
+            android:text="Save AS…" />
+    </TableRow>
+
+    <TableRow>
+        <TextView
+            android:padding="3dip"
+            android:text="Close…" />
+        <TextView
+            android:gravity="right"
+            android:padding="3dip"
+            android:text="More…" />
+    </TableRow>
+</TableLayout>

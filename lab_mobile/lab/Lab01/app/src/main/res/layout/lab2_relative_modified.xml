@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THỰC HÀNH 2 – BẢN ĐÃ SỬA theo hình bên phải.
+     Những thay đổi so với bản gốc (tìm chữ "SỬA"):
+       1. Thêm nút "SIGN UP" dính đáy màn hình (alignParentBottom), rộng hết màn hình.
+       2. Thêm nút "SIGN IN VIA FACEBOOK" nằm ngay TRÊN nút Sign up (layout_above).
+       3. Chuyển hint "******" từ TextView sang ô EditText mật khẩu (hint chỉ có tác dụng với ô nhập).
+       4. android:password (đã lỗi thời) → android:inputType="textPassword". -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingLeft="16dp"
+    android:paddingRight="16dp">
+
+    <TextView
+        android:id="@+id/tv_sign_in"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/margin_basex4"
+        android:text="@string/sign_in"
+        android:textAllCaps="true"
+        android:textSize="@dimen/text_large" />
+
+    <TextView
+        android:id="@+id/tv_user_name"
+        android:layout_width="100dp"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_sign_in"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="@dimen/margin_basex4"
+        android:text="@string/username" />
+
+    <EditText
+        android:id="@+id/et_username"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@+id/tv_user_name"
+        android:layout_toRightOf="@+id/tv_user_name"
+        android:hint="name@gmail.com"
+        android:inputType="textEmailAddress" />
+
+    <TextView
+        android:id="@+id/tv_password"
+        android:layout_width="100dp"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/et_username"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="@dimen/margin_base"
+        android:text="@string/password" />
+
+    <!-- SỬA 3 + 4 -->
+    <EditText
+        android:id="@+id/et_password"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@+id/tv_password"
+        android:layout_toRightOf="@+id/tv_password"
+        android:hint="******"
+        android:inputType="textPassword" />
+
+    <Button
+        android:id="@+id/btn_sign_in"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/et_password"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="@dimen/margin_base"
+        android:padding="@dimen/margin_base"
+        android:text="@string/sign_in" />
+
+    <!-- SỬA 1: nút Sign up dính đáy -->
+    <Button
+        android:id="@+id/btn_sign_up"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="@dimen/margin_basex2"
+        android:text="@string/signup" />
+
+    <!-- SỬA 2: nút Facebook nằm ngay trên nút Sign up -->
+    <Button
+        android:id="@+id/btn_sign_in_facebook"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/btn_sign_up"
+        android:text="@string/sign_in_via_facebook" />
+</RelativeLayout>
