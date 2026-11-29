@@ -1,0 +1,150 @@
+# PetCare — Ứng Dụng Chăm Sóc & Quản Lý Thú Cưng (NT118)
+
+- **Môn học:** Phát triển ứng dụng trên thiết bị di động (NT118)
+- **Nhóm thực hiện:** Nhóm 17 (`Đặng Nguyễn Hoàng Thạch` • `Huỳnh Quang Minh Quân` • `Lê Anh Tuấn`)
+- **Nền tảng:** Android Native (Java 17, MVVM, Material 3) & Back-end Node.js 22 / Express 5 / PostgreSQL 16 (Docker Compose)
+
+---
+
+## 1. Giới thiệu & Kiến trúc Hệ thống
+
+**PetCare** là hệ thống di động kết nối 3 vai trò (**Chủ nuôi thú cưng**, **Đối tác phòng khám thú y** và **Quản trị viên**) với back-end REST API và WebSocket tự phát triển:
+
+```text
+┌────────────────────── Android App (Java 17, MVVM) ──────────────────────┐
+│  Activity / Fragment (ViewBinding, Material 3)                          │
+│     └── ViewModel + LiveData ──► Repository ──► Retrofit 2 + OkHttp JWT │
+└────────────────────────────────────┬────────────────────────────────────┘
+                                     │ HTTPS REST + Socket.IO
+┌────────────────────────────────────▼────────────────────────────────────┐
+│  Back-end Node.js 22 + Express 5 (Docker Compose)                       │
+│   • Auth (JWT + bcryptjs, RBAC) • Validation (zod) • Upload (multer)    │
+│   • Smart Booking Engine (intervals, slotGenerator, stateMachine)       │
+│   • Socket.IO Chat Realtime • Cron Job tự hủy lịch quá hạn (node-cron)  │
+├─────────────────────────────────────────────────────────────────────────┤
+│  PostgreSQL 16 (btree_gist, tstzrange, EXCLUDE USING gist)              │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### Các vai trò & Tính năng chính
+- **Chủ nuôi (`user`):** Đăng ký/đăng nhập (JWT), quản lý hồ sơ thú cưng, theo dõi cân nặng & lịch tiêm phòng, tìm kiếm phòng khám gần nhất theo khoảng cách (Haversine), đặt lịch khám theo khung giờ trống, hủy/theo dõi trạng thái lịch hẹn.
+- **Đối tác phòng khám (`clinic`):** Quản lý hồ sơ phòng khám, bác sĩ, dịch vụ, ca làm việc hằng tuần, tiếp nhận và chuyển trạng thái lịch hẹn (`PENDING` → `CONFIRMED` / `REJECTED` → `COMPLETED`).
+- **Quản trị viên (`admin`):** Kiểm duyệt phòng khám đối tác, khóa/mở khóa tài khoản và theo dõi thống kê toàn hệ thống.
+
+### Điểm nhấn kỹ thuật — Smart Booking Engine
+- **Sinh khung giờ trống:** Quy đổi ca làm việc và lịch bận về các khoảng nửa mở `[start, end)`, gộp khoảng chồng lấn (`mergeIntervals`, `O(n log n)`) và trừ khoảng (`subtractIntervals`, hai con trỏ `O(n + m)`) để sinh slot chính xác theo thời lượng dịch vụ (`SLOT_STEP_MIN=15`).
+- **Chống trùng lịch đồng thời ở tầng CSDL:** Bảng `appointments` sử dụng kiểu `tstzrange` và ràng buộc `EXCLUDE USING gist` trên `(doctor_id, during)` — khi có nhiều request đặt cùng 1 slot cùng lúc, PostgreSQL trả mã lỗi `23P01` và API phản hồi `409 Conflict`, đảm bảo tuyệt đối không trùng lịch.
+
+---
+
+## 2. Công nghệ Sử dụng
+
+| Thành phần | Công nghệ / Thư viện | Phiên bản / Ghi chú |
+|---|---|---|
+| **Android App** | **Java 17**, Gradle Kotlin DSL | `compileSdk 36`, `minSdk 26`, `targetSdk 35` |
+| **Giao diện & Kiến trúc** | **MVVM**, ViewBinding, Material 3 | `appcompat:1.7.0`, `material:1.12.0`, `constraintlayout:2.2.0`, `recyclerview:1.3.2`, `swiperefreshlayout:1.1.0`, `lifecycle-viewmodel/livedata:2.8.7` |
+| **Mạng & Ảnh (Android)** | **Retrofit 2**, OkHttp, **Glide** | `retrofit:2.11.0`, `converter-gson:2.11.0`, `logging-interceptor:4.12.0`, `glide:4.16.0` |
+| **Back-end API** | **Node.js 22**, **Express 5** | `express: ^5.1.0`, `pg: ^8.13.1`, `jsonwebtoken: ^9.0.2`, `bcryptjs: ^2.4.3`, `zod: ^3.24.1`, `multer: ^2.0.0`, `socket.io: ^4.8.1`, `node-cron: ^3.0.3` |
+| **Cơ sở dữ liệu** | **PostgreSQL 16** | `postgres:16-alpine`, `btree_gist`, `tstzrange`, `EXCLUDE USING gist` |
+| **Kiểm thử** | `node:test`, JUnit 4 | `backend/test/*.test.js` (`intervals`, `slotGenerator`, `stateMachine`, `concurrency`), `UtilsTest.java` |
+| **Triển khai** | **Docker & Docker Compose** | `backend/Dockerfile`, `backend/docker-compose.yml` |
+
+---
+
+## 3. Cấu trúc Thư mục Dự án
+
+```text
+Petcare_Management/
+├── android/                  # Ứng dụng Android Native (Java 17, MVVM)
+│   ├── app/src/main/java/com/nt118/petcare/
+│   │   ├── data/             # model/, local/ (SessionManager), remote/ (Retrofit), repository/
+│   │   ├── ui/               # auth/, main/, home/, pet/, clinic/, booking/, appointment/, partner/, account/
+│   │   └── util/             # DateUtils, Format, Haversine
+│   └── app/src/test/         # Unit test JUnit 4 (UtilsTest.java)
+├── backend/                  # Back-end REST API & Socket.IO
+│   ├── db/schema.sql         # Lược đồ PostgreSQL 16 (tstzrange, EXCLUDE constraint)
+│   ├── src/
+│   │   ├── booking/          # Smart Booking Engine (intervals, slotGenerator, stateMachine, bookingService)
+│   │   ├── middleware/       # auth (JWT/RBAC), validate (zod), error
+│   │   ├── routes/           # auth, users, pets, clinics, partner, appointments, chat, stats, admin, upload, expenses, home
+│   │   ├── socket/           # Socket.IO realtime
+│   │   ├── jobs/             # Cron job tự hủy lịch quá hạn
+│   │   └── scripts/seed.js   # Script tạo dữ liệu demo
+│   ├── test/                 # Bộ test unit & concurrency (node --test)
+│   ├── Dockerfile
+│   └── docker-compose.yml
+├── docs/                     # Báo cáo giữa kỳ, 16 ảnh chụp màn hình demo & slide (HTML/PPTX)
+├── scripts/                  # Script hỗ trợ chạy demo (start-demo.ps1, adbui.sh)
+├── out_source/               # Lưu trữ mã nguồn Flutter + Firebase phiên bản trước
+├── PLAN.md                   # Kế hoạch thiết kế & lộ trình thực hiện
+├── roadmap_NT118.pdf         # Lộ trình môn học NT118
+└── Timeline_Ung_dung_cham_soc_va_quan_ly_thu_cung (3).xlsx
+```
+
+---
+
+## 4. Các nhóm REST API chính (`backend/src/app.js`)
+
+| Tiền tố Endpoint | Mô tả |
+|---|---|
+| `GET /api/health` | Kiểm tra trạng thái API và kết nối PostgreSQL |
+| `/api/auth`, `/api/users` | Đăng ký, đăng nhập JWT, quên/đổi mật khẩu, hồ sơ cá nhân |
+| `/api/pets` | Quản lý thú cưng, cân nặng, tiêm phòng, nhật ký sức khỏe |
+| `/api/clinics`, `/api/partner` | Tìm phòng khám gần nhất, lấy khung giờ trống, quản lý dịch vụ/bác sĩ/ca làm |
+| `/api/appointments` | Đặt lịch khám (Transaction + `409 Conflict`), hủy lịch, chuyển trạng thái |
+| `/api/home`, `/api/expenses` | Tổng hợp màn hình Trang chủ và quản lý chi tiêu |
+| `/api/chat`, `/api/upload` | Lịch sử trò chuyện (kết hợp Socket.IO) và tải ảnh (`multer`) |
+| `/api/stats`, `/api/admin` | Thống kê doanh thu và quản trị kiểm duyệt phòng khám/người dùng |
+
+---
+
+## 5. Hướng dẫn Cài đặt & Chạy Ứng dụng
+
+### 5.1. Chạy Back-end với Docker Compose (Khuyên dùng)
+```bash
+cd backend
+docker compose up -d --build
+```
+- API chạy tại `http://localhost:3000` (kiểm tra: `GET http://localhost:3000/api/health`).
+- PostgreSQL 16 tự động chạy `backend/db/schema.sql` ở lần khởi tạo đầu tiên.
+- Nạp dữ liệu mẫu demo (lưu ý lệnh này sẽ `TRUNCATE` dữ liệu cũ trước khi seed):
+  ```bash
+  docker compose exec api npm run db:seed
+  ```
+
+### 5.2. Chạy Back-end Local & Kiểm thử
+Yêu cầu **Node.js >= 20** và PostgreSQL 16 đang chạy:
+```bash
+cd backend
+cp .env.example .env    # Cập nhật DATABASE_URL và JWT_SECRET nếu cần
+npm install
+npm run db:seed
+npm run dev             # Hoặc: npm start
+```
+Chạy bộ kiểm thử tự động Back-end (`node --test`):
+```bash
+cd backend
+npm test
+```
+
+### 5.3. Chạy Ứng dụng Android (Android Studio)
+1. Mở thư mục `android/` bằng **Android Studio** (JDK 17, Android SDK 35/36).
+2. Kiểm tra địa chỉ máy chủ API trong `android/app/build.gradle.kts`:
+   ```kotlin
+   buildConfigField("String", "API_BASE_URL", "\"http://192.168.200.131:3000/api/\"")
+   ```
+   - Nếu chạy **Android Emulator** kết nối tới Back-end trên chính máy Windows: đổi thành `http://10.0.2.2:3000/api/`.
+   - Nếu chạy trên **VM / thiết bị thật**: đổi thành IP LAN/VM hoặc IP máy chủ tương ứng.
+3. Nhấn **Sync Project with Gradle Files** và chọn **Run** (`Shift + F10`).
+
+---
+
+## 6. Tài khoản Demo (sau khi chạy `npm run db:seed`)
+
+Tất cả tài khoản mẫu dùng chung mật khẩu **`123456`**:
+
+| Vai trò | Email | Mô tả |
+|---|---|---|
+| **Quản trị viên (`admin`)** | `admin@petcare.vn` | Kiểm duyệt phòng khám và quản lý người dùng |
+| **Chủ nuôi (`user`)** | `user@petcare.vn`, `user2@petcare.vn` | Có sẵn thú cưng mẫu (*Milu*, *Mướp*, *Lucky*) và lịch sử cân nặng |
+| **Phòng khám (`clinic`)** | `clinic1@petcare.vn` … `clinic10@petcare.vn` | 10 phòng khám thú y mẫu kèm dịch vụ, bác sĩ và ca làm việc |
