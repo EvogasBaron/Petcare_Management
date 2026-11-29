@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Thứ hiển thị TRÊN Spinner khi đã chọn (getView): chỉ có tên -->
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/item_selected_thumbnail_tv_name"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:padding="@dimen/margin_base" />
