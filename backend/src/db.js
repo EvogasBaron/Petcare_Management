@@ -10,7 +10,7 @@ types.setTypeParser(20, (v) => (v === null ? null : Number(v)));
 
 const pool = new Pool({ connectionString: config.databaseUrl, max: 20 });
 
-/** Chạy một câu SQL đơn lẻ */
+/** Chạy một câu SQL đơn lẻ **/
 function query(text, params) {
   return pool.query(text, params);
 }
