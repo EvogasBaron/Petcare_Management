@@ -7,6 +7,8 @@ import 'package:petcare/core/models/appointment.dart';
 import 'package:petcare/core/models/clinic.dart';
 import 'package:petcare/core/router/app_router.dart';
 
+//
+
 AppUser mkUser(String role, {bool locked = false}) =>
     AppUser(uid: 'u1', role: role, name: 'A', email: 'a@x.vn', isLocked: locked);
 
