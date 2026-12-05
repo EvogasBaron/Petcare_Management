@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'app.dart';
-import 'firebase_options.dart'; // do `flutterfire configure` tạo ra
+import 'firebase_options.dart'; // do `flutterfire configure`
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
