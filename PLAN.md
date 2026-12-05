@@ -137,7 +137,7 @@ Chuyển trạng thái sai (vd. COMPLETED → PENDING) bị chặn bằng bảng
 ## 5. ★2 Chẩn đoán triệu chứng – Naive Bayes tự cài đặt
 
 - **Dữ liệu**: file `assets/symptom_dataset.json`, gồm khoảng 15 bệnh phổ biến ở chó/mèo (Parvo, Care, viêm dạ dày ruột, giun sán, nấm da, ve rận, viêm tai, viêm đường hô hấp, giảm bạch cầu ở mèo, viêm bàng quang, ngộ độc, sỏi thận...) và khoảng 30 triệu chứng. Bảng P(triệu chứng | bệnh) được tổng hợp từ tài liệu thú y (trích dẫn chuẩn IEEE), kèm prior theo loài.
-- **Mô hình**: Bernoulli Naive Bayes
+- **Mô hình**: Bernoulli Naive Bayes:
   `score(d) = log P(d|loài) + Σ_s [ x_s·log P(s|d) + (1−x_s)·log(1−P(s|d)) ]`
   Làm mịn Laplace; chuẩn hóa bằng softmax (log-sum-exp) để ra phần trăm.
 - **Đầu ra**: top-3 bệnh + xác suất; **mức khẩn cấp** (Theo dõi tại nhà / Nên đi khám / Cấp cứu) lấy từ bệnh có xác suất cao nhất và các triệu chứng "cờ đỏ" (nôn ra máu, co giật, khó thở...).
