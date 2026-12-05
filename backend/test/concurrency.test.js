@@ -3,7 +3,7 @@
  * Chạy:  INTEGRATION=1 DATABASE_URL=postgres://... node --test test/concurrency.test.js
  *
  * Bắn 20 request đặt CÙNG một slot của CÙNG một bác sĩ cùng lúc
- * → kỳ vọng đúng 1 request thành công (201), 19 request nhận 409.
+ * → kỳ vọng đúng 1 request thành công (201), 19 request nhận 409
  */
 const test = require('node:test');
 const assert = require('node:assert/strict');
