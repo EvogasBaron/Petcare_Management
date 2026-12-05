@@ -68,7 +68,7 @@ class AuthRepository {
             'avatarUrl': avatarUrl,
           }));
 
-  /// Đổi mật khẩu có xác thực lại mật khẩu hiện tại (reauthenticate) để đảm bảo an toàn.
+  /// Đổi mật khẩu có xác thực lại mật khẩu hiện tại (reauthenticate) để đảm bảo an toàn..
   Future<void> changePassword({
     required String currentPassword,
     required String newPassword,
