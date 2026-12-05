@@ -4,7 +4,7 @@
 - **Nhóm thực hiện:** Nhóm 17 (`Đặng Nguyễn Hoàng Thạch` • `Huỳnh Quang Minh Quân` • `Lê Anh Tuấn`)
 - **Nền tảng:** Android Native (Java 17, MVVM, Material 3) & Back-end Node.js 22 / Express 5 / PostgreSQL 16 (Docker Compose)
 
----
+----
 
 ## 1. Giới thiệu & Kiến trúc Hệ thống
 
