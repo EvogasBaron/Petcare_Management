@@ -41,6 +41,23 @@
     <string name="confirm_booking">Xác nhận đặt lịch</string>
     <string name="search_clinic">Tìm phòng khám…</string>
 
+    <string name="diagnosis_title">Chẩn đoán sơ bộ</string>
+    <string name="diagnosis_shortcut">🩺 Chẩn đoán sơ bộ triệu chứng</string>
+    <string name="diagnosis_intro">Chọn loài và các triệu chứng bạn quan sát được. Ứng dụng tính xác suất từng bệnh bằng thuật toán Naive Bayes, chạy ngay trên máy và không cần mạng.</string>
+    <string name="diagnosis_species">Loài</string>
+    <string name="diagnosis_pick_hint">Chọn ít nhất 1 triệu chứng</string>
+    <string name="diagnosis_selected_count">Đã chọn %1$d triệu chứng</string>
+    <string name="diagnosis_clear">Chọn lại</string>
+    <string name="diagnosis_run">Chẩn đoán</string>
+    <string name="diagnosis_urgency">MỨC ĐỘ KHẨN CẤP</string>
+    <string name="diagnosis_top">Bệnh có khả năng nhất</string>
+    <string name="diagnosis_red_flags">Có triệu chứng nguy hiểm: %1$s. Hãy đưa thú cưng đến phòng khám ngay.</string>
+    <string name="diagnosis_hint_emergency">Bệnh có khả năng cao nhất là bệnh nguy hiểm. Hãy đưa thú cưng đến phòng khám ngay.</string>
+    <string name="diagnosis_hint_visit">Nên đặt lịch khám trong 1–2 ngày tới.</string>
+    <string name="diagnosis_hint_home">Có thể theo dõi tại nhà. Đi khám nếu không đỡ sau 1–2 ngày hoặc xuất hiện triệu chứng mới.</string>
+    <string name="diagnosis_disclaimer">Kết quả chỉ mang tính tham khảo, không thay thế chẩn đoán của bác sĩ thú y.</string>
+    <string name="diagnosis_book">📅 Đặt lịch khám ngay</string>
+
     <string name="empty_pets">Chưa có thú cưng nào.\nBấm + để thêm.</string>
     <string name="empty_appointments">Chưa có lịch hẹn nào</string>
     <string name="empty_slots">Ngày này không còn khung giờ trống</string>
