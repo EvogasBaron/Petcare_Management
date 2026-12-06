@@ -1,6 +1,6 @@
 # KẾ HOẠCH ĐỒ ÁN NT118 – ỨNG DỤNG CHĂM SÓC & QUẢN LÝ THÚ CƯNG (PetCare)
 
-> Làm **1 người** · Bắt đầu 15/11/2026 · Hạn nộp **01/12/2026** (16 ngày) · Chưa có gì sẵn.
+> Nhóm 17 · Bản Android native bắt đầu 15/11/2026 · Hạn nộp: **cuối tháng 12/2026** · Cập nhật tiến độ lần cuối: 06/12/2026.
 > Nguồn yêu cầu: `roadmap_NT118.pdf`, `Timeline_Ung_dung_cham_soc_va_quan_ly_thu_cung (3).xlsx`.
 
 ---
@@ -24,7 +24,7 @@ Ngoài ra còn các phần tự code nhỏ hơn để bổ trợ:
 
 ---
 
-## 1. Công nghệ (tối ưu cho 1 người, 16 ngày)
+## 1. Công nghệ
 
 ```
 ┌──────────────── Android (Java 17, MVVM) ────────────────┐
@@ -78,7 +78,7 @@ Ngoài ra còn các phần tự code nhỏ hơn để bổ trợ:
 
 ---
 
-## 3. Phạm vi chức năng (đã cắt cho 1 người)
+## 3. Phạm vi chức năng
 
 | Module | Chức năng | Vai trò | Ưu tiên |
 |---|---|---|---|
@@ -178,7 +178,7 @@ Nhắc lịch lưu **cục bộ trong Room** (bảng `reminders`), không cần 
 ## 7. Cấu trúc mã nguồn
 
 ```
-lab_mobile/
+Petcare_Management/
 ├─ backend/
 │  ├─ docker-compose.yml        # api + postgres
 │  ├─ db/schema.sql, db/seed.sql
@@ -201,29 +201,35 @@ lab_mobile/
 │     ├─ ui/ (auth, home, pet, reminder, clinic, booking, diagnosis, chat, partner, admin)
 │     └─ util/ Haversine.java, DateUtils.java ...
 ├─ docs/   (báo cáo, sơ đồ, ảnh chụp)
+├─ out_source/   (mã nguồn Flutter + Firebase phiên bản trước, chỉ để lưu trữ)
 └─ PLAN.md
 ```
 
 ---
 
-## 8. Lịch 16 ngày
+## 8. Tiến độ và lịch còn lại
 
-| Ngày | Việc | Kết quả |
+**Đã làm (tính đến 06/12/2026)**
+
+| Hạng mục | Kết quả |
+|---|---|
+| Back-end | Khoảng 60 API cho 3 vai trò, CSDL 16 bảng, chạy bằng Docker Compose |
+| ★1 Smart Booking Engine | Sinh khung giờ trống, chống đặt trùng, máy trạng thái, cron hủy lịch quá hạn; 25 unit test; test 20 request cùng một slot cho đúng 1 request thành công |
+| Android – người nuôi | Đăng ký/đăng nhập, trang chủ "Hôm nay", hồ sơ thú cưng, phòng khám gần nhất, đặt lịch, lịch hẹn, tài khoản |
+| Android – phòng khám | Xem lịch theo ngày; xác nhận / từ chối / hoàn thành / hủy |
+| ★2 Chẩn đoán Naive Bayes | Thuật toán, bộ dữ liệu, màn hình, 28 unit test (06/12). Chưa chạy thử trên thiết bị |
+
+**Còn lại**
+
+| Tuần | Việc | Mốc |
 |---|---|---|
-| **15–16/11** | Back-end: Docker + schema + auth + pets + clinics; **★1 thuật toán sinh slot + test** | API chạy local, test xanh |
-| **17–18/11** | Back-end: đặt lịch (transaction, 409), máy trạng thái, cron, chat Socket.IO, upload, thống kê, seed dữ liệu | Back-end đủ tính năng, có Postman collection |
-| **18–19/11** | Android: khung MVVM, Retrofit/JWT, đăng nhập/đăng ký, điều hướng theo vai trò, UI kit | Đăng nhập chạy được trên máy thật |
-| **20–21/11** | Android: thú cưng, cân nặng, sổ tiêm, **engine nhắc lịch** | – |
-| **22–23/11** | Android: bản đồ + phòng khám gần nhất, **★1 màn đặt lịch**, lịch hẹn của tôi, màn Clinic quản lý lịch | ✅ **Mốc 1 (23/11): luồng đặt lịch end-to-end** |
-| **24–25/11** | Android: **★2 chẩn đoán Naive Bayes** + test; trang chủ "Hôm nay"; đánh giá; nhật ký sức khỏe | – |
-| **26/11** | Chat, thống kê (biểu đồ), Admin cơ bản, chi tiêu, khẩu phần ăn | – |
-| **27/11 sáng** | Xuất sổ sức khỏe PDF/QR (cắt nếu trễ) | ✅ **Mốc 2: đóng băng chức năng** |
-| **27/11 chiều** | Deploy Azure VM (hoặc giữ VM Kali local); test trên máy thật; sửa lỗi | APK trỏ về server |
-| **28–29/11** | Kiểm thử theo bảng test case; chụp màn hình; viết Ch.4–5 | – |
-| **30/11** | Hoàn thiện báo cáo, slide, quay video demo, tài khoản demo | – |
-| **01/12** | Nộp | 🎯 |
+| **01–07/12** | Android: cân nặng (biểu đồ), sổ tiêm, **engine nhắc lịch**, quên mật khẩu | – |
+| **08–14/12** | Chạy thử ★2 trên thiết bị và đối chiếu số liệu; nhật ký sức khỏe; bản đồ; đánh giá phòng khám | ✅ **Mốc 1** |
+| **15–21/12** | Chi tiêu, khẩu phần ăn, chat, thống kê (biểu đồ), Admin cơ bản | ✅ **Mốc 2: đóng băng chức năng** |
+| **22–27/12** | Kiểm thử theo bảng test case; xuất sổ sức khỏe PDF/QR (cắt nếu trễ); chụp màn hình; viết báo cáo | – |
+| **Cuối 12** | Nộp đồ án, vấn đáp | 🎯 |
 
-Báo cáo Ch.1–3 viết dần vào buổi tối từ 17/11 (sơ đồ Use Case, ERD, kiến trúc lấy luôn từ file này).
+Nếu trễ: giữ ★1, ★2, cân nặng, sổ tiêm và nhắc lịch; cắt theo thứ tự PDF/QR → chợ mua bán → chat → thống kê.
 
 ---
 
