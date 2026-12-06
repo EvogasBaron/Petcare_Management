@@ -136,10 +136,12 @@ Chuyển trạng thái sai (vd. COMPLETED → PENDING) bị chặn bằng bảng
 
 ## 5. ★2 Chẩn đoán triệu chứng – Naive Bayes tự cài đặt
 
-- **Dữ liệu**: file `assets/symptom_dataset.json`, gồm khoảng 15 bệnh phổ biến ở chó/mèo (Parvo, Care, viêm dạ dày ruột, giun sán, nấm da, ve rận, viêm tai, viêm đường hô hấp, giảm bạch cầu ở mèo, viêm bàng quang, ngộ độc, sỏi thận...) và khoảng 30 triệu chứng. Bảng P(triệu chứng | bệnh) được tổng hợp từ tài liệu thú y (trích dẫn chuẩn IEEE), kèm prior theo loài.
+- **Trạng thái**: đã hiện thực ngày 06/12/2026 (`diagnosis/`, `ui/diagnosis/`), 28 unit test đạt. Chưa chạy thử trên thiết bị.
+- **Dữ liệu**: file `assets/symptom_dataset.json`, gồm 16 bệnh thường gặp ở chó/mèo (Parvo, Care, viêm dạ dày ruột, rối loạn tiêu hóa nhẹ, giun sán, nấm da, ve rận, ghẻ, viêm tai, ho cũi, viêm đường hô hấp trên ở mèo, giảm bạch cầu ở mèo, bệnh đường tiết niệu dưới, bệnh thận mạn, ngộ độc, sốc nhiệt) và 34 triệu chứng chia 7 nhóm. Mỗi bệnh lưu số ca có từng triệu chứng trên 100 ca tham chiếu, kèm trọng số phổ biến theo loài. **Số liệu hiện là ước lượng để minh họa thuật toán, chưa đối chiếu với tài liệu thú y**; cần đối chiếu và trích dẫn (chuẩn IEEE) trước khi đưa vào báo cáo.
 - **Mô hình**: Bernoulli Naive Bayes:
   `score(d) = log P(d|loài) + Σ_s [ x_s·log P(s|d) + (1−x_s)·log(1−P(s|d)) ]`
-  Làm mịn Laplace; chuẩn hóa bằng softmax (log-sum-exp) để ra phần trăm.
+  Làm mịn Laplace `P(s|d) = (n + 1) / (N + 2)`; chuẩn hóa bằng softmax (log-sum-exp) để ra phần trăm.
+- **Triệu chứng kéo theo**: chọn "tiêu chảy ra máu" thì tính luôn là có "tiêu chảy" (tương tự "nôn ra máu" → "nôn"). Nếu không, mô hình Bernoulli coi triệu chứng không chọn là bằng chứng chống lại bệnh và đoán sai các bệnh đường ruột.
 - **Đầu ra**: top-3 bệnh + xác suất; **mức khẩn cấp** (Theo dõi tại nhà / Nên đi khám / Cấp cứu) lấy từ bệnh có xác suất cao nhất và các triệu chứng "cờ đỏ" (nôn ra máu, co giật, khó thở...).
 - **Nối với ★1**: nút "Đặt lịch khám ngay" mở danh sách phòng khám gần nhất, sắp theo Haversine.
 - **Kiểm thử**: JUnit với các ca có đáp án biết trước (vd. nôn + tiêu chảy ra máu + bỏ ăn ở chó con → Parvo đứng đầu); đo độ chính xác trên tập ca mẫu.
