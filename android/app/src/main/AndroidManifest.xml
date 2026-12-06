@@ -48,6 +48,12 @@
             android:name=".ui.booking.BookingActivity"
             android:label="@string/book_appointment" />
 
+        <!-- ★2 Chẩn đoán sơ bộ bằng Naive Bayes (chạy offline) -->
+        <activity
+            android:name=".ui.diagnosis.DiagnosisActivity"
+            android:label="@string/diagnosis_title"
+            android:parentActivityName=".ui.main.MainActivity" />
+
         <!-- Phòng khám (đối tác) -->
         <activity android:name=".ui.partner.ClinicMainActivity" />
     </application>
