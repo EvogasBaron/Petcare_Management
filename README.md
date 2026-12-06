@@ -27,9 +27,29 @@
 ```
 
 ### Các vai trò & Tính năng chính
+Phần dưới mô tả phạm vi của cả hệ thống (API đã có đủ). Những gì đã có màn hình trên ứng dụng Android xem ở bảng "Tình trạng hiện thực" ngay bên dưới.
+
 - **Chủ nuôi (`user`):** Đăng ký/đăng nhập (JWT), quản lý hồ sơ thú cưng, theo dõi cân nặng & lịch tiêm phòng, tìm kiếm phòng khám gần nhất theo khoảng cách (Haversine), đặt lịch khám theo khung giờ trống, hủy/theo dõi trạng thái lịch hẹn, chẩn đoán sơ bộ triệu chứng ngay trên máy (offline).
 - **Đối tác phòng khám (`clinic`):** Quản lý hồ sơ phòng khám, bác sĩ, dịch vụ, ca làm việc hằng tuần, tiếp nhận và chuyển trạng thái lịch hẹn (`PENDING` → `CONFIRMED` / `REJECTED` → `COMPLETED`).
 - **Quản trị viên (`admin`):** Kiểm duyệt phòng khám đối tác, khóa/mở khóa tài khoản và theo dõi thống kê toàn hệ thống.
+
+### Tình trạng hiện thực trên ứng dụng Android (cập nhật 06/12/2026)
+
+| Nhóm chức năng | Back-end API | Màn hình Android |
+|---|---|---|
+| Đăng ký, đăng nhập, đăng xuất | Có | Có |
+| Quên / đổi mật khẩu (OTP) | Có | Chưa có |
+| Trang chủ "Hôm nay" | Có | Có |
+| Hồ sơ thú cưng (thêm, sửa, xóa) | Có | Có |
+| Ghi cân nặng, sổ tiêm phòng, nhật ký sức khỏe | Có | Chưa có (trang chủ chỉ hiển thị mũi tiêm sắp đến hạn) |
+| Tìm phòng khám gần nhất, xem chi tiết | Có | Có |
+| Đặt lịch khám, xem và hủy lịch hẹn | Có | Có |
+| Phòng khám xác nhận / từ chối / hoàn thành lịch hẹn | Có | Có |
+| Phòng khám quản lý bác sĩ, dịch vụ, ca làm việc | Có | Chưa có |
+| Chẩn đoán sơ bộ triệu chứng (Naive Bayes) | Không cần (chạy trên máy) | Có |
+| Đánh giá phòng khám, chi tiêu, chat, thống kê | Có | Chưa có |
+| Quản trị viên duyệt phòng khám, khóa tài khoản | Có | Chưa có |
+| Nhắc lịch bằng thông báo | Không cần (chạy trên máy) | Chưa có |
 
 ### Điểm nhấn kỹ thuật — Smart Booking Engine
 - **Sinh khung giờ trống:** Quy đổi ca làm việc và lịch bận về các khoảng nửa mở `[start, end)`, gộp khoảng chồng lấn (`mergeIntervals`, `O(n log n)`) và trừ khoảng (`subtractIntervals`, hai con trỏ `O(n + m)`) để sinh slot chính xác theo thời lượng dịch vụ (`SLOT_STEP_MIN=15`).
@@ -134,7 +154,7 @@ npm test
 ```
 
 ### 5.3. Chạy Ứng dụng Android (Android Studio)
-1. Mở thư mục `android/` bằng **Android Studio** (JDK 17, Android SDK 35/36).
+1. Mở thư mục `android/` bằng **Android Studio** (JDK 17, Android SDK 36). Dự án dùng Android Gradle Plugin 9.4.0 và Gradle 9.9.1.
 2. Kiểm tra địa chỉ máy chủ API trong `android/app/build.gradle.kts`:
    ```kotlin
    buildConfigField("String", "API_BASE_URL", "\"http://192.168.200.131:3000/api/\"")
