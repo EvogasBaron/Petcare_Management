@@ -1,5 +1,6 @@
 package com.nt118.petcare.ui.main;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.IdRes;
@@ -18,6 +19,8 @@ import com.nt118.petcare.ui.pet.PetsFragment;
  * Màn hình chính của người nuôi thú cưng: 1 Activity + 5 Fragment, chuyển bằng BottomNavigationView.
  */
 public class MainActivity extends AppCompatActivity {
+    /** Màn hình khác muốn quay về đây và mở sẵn một tab (vd. Chẩn đoán → tab Phòng khám) */
+    public static final String EXTRA_TAB = "extra_tab";
     private static final String KEY_TAB = "tab";
     private ActivityMainBinding b;
 
@@ -34,6 +37,14 @@ public class MainActivity extends AppCompatActivity {
         // Khôi phục tab sau khi xoay màn hình
         int tab = savedInstanceState != null ? savedInstanceState.getInt(KEY_TAB, R.id.nav_home) : R.id.nav_home;
         b.bottomNav.setSelectedItemId(tab);
+    }
+
+    /** Được gọi khi MainActivity đang mở sẵn mà có Intent mới gửi tới (cờ SINGLE_TOP) */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        int tab = intent.getIntExtra(EXTRA_TAB, 0);
+        if (tab != 0) selectTab(tab);
     }
 
     /** Cho các Fragment khác chuyển tab (vd. trang chủ bấm "Đặt lịch" → tab Phòng khám) */
