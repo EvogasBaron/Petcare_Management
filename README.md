@@ -27,13 +27,18 @@
 ```
 
 ### Các vai trò & Tính năng chính
-- **Chủ nuôi (`user`):** Đăng ký/đăng nhập (JWT), quản lý hồ sơ thú cưng, theo dõi cân nặng & lịch tiêm phòng, tìm kiếm phòng khám gần nhất theo khoảng cách (Haversine), đặt lịch khám theo khung giờ trống, hủy/theo dõi trạng thái lịch hẹn.
+- **Chủ nuôi (`user`):** Đăng ký/đăng nhập (JWT), quản lý hồ sơ thú cưng, theo dõi cân nặng & lịch tiêm phòng, tìm kiếm phòng khám gần nhất theo khoảng cách (Haversine), đặt lịch khám theo khung giờ trống, hủy/theo dõi trạng thái lịch hẹn, chẩn đoán sơ bộ triệu chứng ngay trên máy (offline).
 - **Đối tác phòng khám (`clinic`):** Quản lý hồ sơ phòng khám, bác sĩ, dịch vụ, ca làm việc hằng tuần, tiếp nhận và chuyển trạng thái lịch hẹn (`PENDING` → `CONFIRMED` / `REJECTED` → `COMPLETED`).
 - **Quản trị viên (`admin`):** Kiểm duyệt phòng khám đối tác, khóa/mở khóa tài khoản và theo dõi thống kê toàn hệ thống.
 
 ### Điểm nhấn kỹ thuật — Smart Booking Engine
 - **Sinh khung giờ trống:** Quy đổi ca làm việc và lịch bận về các khoảng nửa mở `[start, end)`, gộp khoảng chồng lấn (`mergeIntervals`, `O(n log n)`) và trừ khoảng (`subtractIntervals`, hai con trỏ `O(n + m)`) để sinh slot chính xác theo thời lượng dịch vụ (`SLOT_STEP_MIN=15`).
 - **Chống trùng lịch đồng thời ở tầng CSDL:** Bảng `appointments` sử dụng kiểu `tstzrange` và ràng buộc `EXCLUDE USING gist` trên `(doctor_id, during)` — khi có nhiều request đặt cùng 1 slot cùng lúc, PostgreSQL trả mã lỗi `23P01` và API phản hồi `409 Conflict`, đảm bảo tuyệt đối không trùng lịch.
+
+### Điểm nhấn kỹ thuật — Chẩn đoán sơ bộ bằng Naive Bayes
+- **Thuật toán tự cài đặt, chạy offline trên Android:** Bernoulli Naive Bayes (`diagnosis/NaiveBayesClassifier.java`), không dùng thư viện học máy hay API bên ngoài. Tính điểm bằng tổng log-xác suất, làm mịn Laplace và chuẩn hóa bằng log-sum-exp để ra phần trăm.
+- **Dữ liệu:** `assets/symptom_dataset.json` gồm 16 bệnh thường gặp ở chó/mèo và 34 triệu chứng, lọc bệnh theo loài. Số liệu tần suất hiện là số ước lượng để minh họa thuật toán, chưa đối chiếu với tài liệu thú y.
+- **Đầu ra:** 3 bệnh có xác suất cao nhất, mức khẩn cấp (theo dõi tại nhà / nên đi khám / cấp cứu; có triệu chứng "cờ đỏ" thì luôn là cấp cứu) và nút đặt lịch khám. Kết quả chỉ mang tính tham khảo, không thay thế bác sĩ thú y.
 
 ---
 
@@ -46,7 +51,7 @@
 | **Mạng & Ảnh (Android)** | **Retrofit 2**, OkHttp, **Glide** | `retrofit:2.11.0`, `converter-gson:2.11.0`, `logging-interceptor:4.12.0`, `glide:4.16.0` |
 | **Back-end API** | **Node.js 22**, **Express 5** | `express: ^5.1.0`, `pg: ^8.13.1`, `jsonwebtoken: ^9.0.2`, `bcryptjs: ^2.4.3`, `zod: ^3.24.1`, `multer: ^2.0.0`, `socket.io: ^4.8.1`, `node-cron: ^3.0.3` |
 | **Cơ sở dữ liệu** | **PostgreSQL 16** | `postgres:16-alpine`, `btree_gist`, `tstzrange`, `EXCLUDE USING gist` |
-| **Kiểm thử** | `node:test`, JUnit 4 | `backend/test/*.test.js` (`intervals`, `slotGenerator`, `stateMachine`, `concurrency`), `UtilsTest.java` |
+| **Kiểm thử** | `node:test`, JUnit 4 | `backend/test/*.test.js` (`intervals`, `slotGenerator`, `stateMachine`, `concurrency`), `UtilsTest.java`, `NaiveBayesClassifierTest.java` |
 | **Triển khai** | **Docker & Docker Compose** | `backend/Dockerfile`, `backend/docker-compose.yml` |
 
 ---
@@ -58,9 +63,10 @@ Petcare_Management/
 ├── android/                  # Ứng dụng Android Native (Java 17, MVVM)
 │   ├── app/src/main/java/com/nt118/petcare/
 │   │   ├── data/             # model/, local/ (SessionManager), remote/ (Retrofit), repository/
-│   │   ├── ui/               # auth/, main/, home/, pet/, clinic/, booking/, appointment/, partner/, account/
+│   │   ├── diagnosis/        # Chẩn đoán sơ bộ: NaiveBayesClassifier, SymptomDataset, DiagnosisResult
+│   │   ├── ui/               # auth/, main/, home/, pet/, clinic/, booking/, appointment/, diagnosis/, partner/, account/
 │   │   └── util/             # DateUtils, Format, Haversine
-│   └── app/src/test/         # Unit test JUnit 4 (UtilsTest.java)
+│   └── app/src/test/         # Unit test JUnit 4 (UtilsTest.java, NaiveBayesClassifierTest.java)
 ├── backend/                  # Back-end REST API & Socket.IO
 │   ├── db/schema.sql         # Lược đồ PostgreSQL 16 (tstzrange, EXCLUDE constraint)
 │   ├── src/
