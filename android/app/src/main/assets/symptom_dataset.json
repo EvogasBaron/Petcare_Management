@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "note": "Bang tan suat trieu chung theo benh. Moi benh co 'cases' ca tham chieu; so ben canh moi trieu chung la so ca (tren 'cases') co trieu chung do. 'prior' la trong so muc do pho bien cua benh theo loai (0 hoac khong ghi = loai do khong mac). 'implies': trieu chung nay keo theo trieu chung khac (tieu chay ra mau thi chac chan co tieu chay). urgency: 1 = theo doi tai nha, 2 = nen di kham, 3 = cap cuu.",
+  "symptoms": [
+    { "id": "vomiting", "name": "Nôn", "group": "Tiêu hóa" },
+    { "id": "vomit_blood", "name": "Nôn ra máu", "group": "Tiêu hóa", "redFlag": true, "implies": ["vomiting"] },
+    { "id": "diarrhea", "name": "Tiêu chảy", "group": "Tiêu hóa" },
+    { "id": "bloody_diarrhea", "name": "Tiêu chảy ra máu", "group": "Tiêu hóa", "redFlag": true, "implies": ["diarrhea"] },
+    { "id": "loss_appetite", "name": "Bỏ ăn", "group": "Tiêu hóa" },
+    { "id": "abdominal_pain", "name": "Đau bụng", "group": "Tiêu hóa" },
+    { "id": "bloated_belly", "name": "Bụng phình to", "group": "Tiêu hóa" },
+    { "id": "worms_in_stool", "name": "Có giun trong phân", "group": "Tiêu hóa" },
+    { "id": "drooling", "name": "Chảy nhiều nước dãi", "group": "Tiêu hóa" },
+
+    { "id": "lethargy", "name": "Lờ đờ, mệt mỏi", "group": "Toàn thân" },
+    { "id": "fever", "name": "Sốt, người nóng", "group": "Toàn thân" },
+    { "id": "weight_loss", "name": "Sụt cân", "group": "Toàn thân" },
+    { "id": "dehydration", "name": "Mất nước (da kém đàn hồi)", "group": "Toàn thân" },
+    { "id": "increased_thirst", "name": "Uống nước nhiều bất thường", "group": "Toàn thân" },
+    { "id": "pale_gums", "name": "Lợi nhợt nhạt", "group": "Toàn thân", "redFlag": true },
+
+    { "id": "cough", "name": "Ho", "group": "Hô hấp" },
+    { "id": "sneezing", "name": "Hắt hơi", "group": "Hô hấp" },
+    { "id": "nasal_discharge", "name": "Chảy nước mũi", "group": "Hô hấp" },
+    { "id": "eye_discharge", "name": "Chảy nước mắt, ghèn", "group": "Hô hấp" },
+    { "id": "heavy_panting", "name": "Thở hổn hển liên tục", "group": "Hô hấp" },
+    { "id": "difficulty_breathing", "name": "Khó thở", "group": "Hô hấp", "redFlag": true },
+
+    { "id": "itching", "name": "Ngứa, gãi nhiều", "group": "Da và lông" },
+    { "id": "hair_loss", "name": "Rụng lông từng mảng", "group": "Da và lông" },
+    { "id": "circular_lesions", "name": "Mảng da tròn, đóng vảy", "group": "Da và lông" },
+    { "id": "red_skin", "name": "Da đỏ, viêm", "group": "Da và lông" },
+    { "id": "visible_parasites", "name": "Thấy ve, rận, bọ chét", "group": "Da và lông" },
+
+    { "id": "head_shaking", "name": "Lắc đầu, gãi tai", "group": "Tai" },
+    { "id": "ear_odor_discharge", "name": "Tai có mùi hôi, chảy dịch", "group": "Tai" },
+
+    { "id": "frequent_urination", "name": "Đi tiểu nhiều lần", "group": "Tiết niệu" },
+    { "id": "straining_urinate", "name": "Rặn tiểu, tiểu khó", "group": "Tiết niệu", "redFlag": true },
+    { "id": "blood_urine", "name": "Nước tiểu có máu", "group": "Tiết niệu" },
+
+    { "id": "tremors", "name": "Run rẩy", "group": "Thần kinh" },
+    { "id": "seizures", "name": "Co giật", "group": "Thần kinh", "redFlag": true },
+    { "id": "collapse", "name": "Ngã quỵ, không đứng dậy được", "group": "Thần kinh", "redFlag": true }
+  ],
+  "diseases": [
+    {
+      "id": "parvo",
+      "name": "Bệnh Parvo (viêm ruột truyền nhiễm)",
+      "urgency": 3,
+      "advice": "Bệnh tiến triển rất nhanh ở chó con. Đưa đi khám ngay, cách ly với chó khác.",
+      "cases": 100,
+      "prior": { "dog": 6 },
+      "symptoms": {
+        "vomiting": 85, "diarrhea": 90, "bloody_diarrhea": 70, "loss_appetite": 90, "lethargy": 90,
+        "fever": 50, "dehydration": 60, "abdominal_pain": 45, "pale_gums": 25, "weight_loss": 30
+      }
+    },
+    {
+      "id": "distemper",
+      "name": "Bệnh Care (sài sốt chó)",
+      "urgency": 3,
+      "advice": "Bệnh truyền nhiễm nguy hiểm, có thể gây biến chứng thần kinh. Đưa đi khám ngay và cách ly.",
+      "cases": 100,
+      "prior": { "dog": 3 },
+      "symptoms": {
+        "fever": 80, "eye_discharge": 80, "nasal_discharge": 75, "cough": 65, "lethargy": 80,
+        "loss_appetite": 75, "vomiting": 40, "diarrhea": 45, "tremors": 40, "seizures": 35,
+        "sneezing": 35, "difficulty_breathing": 25
+      }
+    },
+    {
+      "id": "gastroenteritis",
+      "name": "Viêm dạ dày ruột",
+      "urgency": 2,
+      "advice": "Cho nhịn ăn vài giờ, uống nước từng ít một. Nên đi khám nếu kéo dài quá 24 giờ.",
+      "cases": 100,
+      "prior": { "dog": 14, "cat": 12 },
+      "symptoms": {
+        "vomiting": 75, "diarrhea": 80, "loss_appetite": 60, "lethargy": 50, "abdominal_pain": 40,
+        "dehydration": 30, "fever": 25, "bloody_diarrhea": 6
+      }
+    },
+    {
+      "id": "dietary",
+      "name": "Rối loạn tiêu hóa nhẹ do thức ăn",
+      "urgency": 1,
+      "advice": "Thường tự khỏi trong 1–2 ngày. Cho ăn nhạt, dễ tiêu và theo dõi thêm.",
+      "cases": 100,
+      "prior": { "dog": 14, "cat": 10 },
+      "symptoms": {
+        "vomiting": 55, "diarrhea": 60, "loss_appetite": 30, "lethargy": 15, "bloated_belly": 15,
+        "drooling": 10
+      }
+    },
+    {
+      "id": "worms",
+      "name": "Nhiễm giun sán",
+      "urgency": 2,
+      "advice": "Nên đi khám để được tẩy giun đúng thuốc, đúng liều theo cân nặng.",
+      "cases": 100,
+      "prior": { "dog": 12, "cat": 12 },
+      "symptoms": {
+        "worms_in_stool": 55, "bloated_belly": 50, "diarrhea": 50, "weight_loss": 50, "vomiting": 25,
+        "lethargy": 25, "loss_appetite": 20, "itching": 10, "pale_gums": 10
+      }
+    },
+    {
+      "id": "ringworm",
+      "name": "Nấm da",
+      "urgency": 2,
+      "advice": "Nấm da có thể lây sang người. Nên đi khám, đeo găng khi chăm sóc và giặt đồ nằm.",
+      "cases": 100,
+      "prior": { "dog": 5, "cat": 9 },
+      "symptoms": {
+        "circular_lesions": 85, "hair_loss": 85, "red_skin": 55, "itching": 40
+      }
+    },
+    {
+      "id": "fleas_ticks",
+      "name": "Nhiễm ve, rận, bọ chét",
+      "urgency": 1,
+      "advice": "Dùng thuốc trị ve rận phù hợp cân nặng, vệ sinh chỗ nằm. Đi khám nếu da viêm nặng.",
+      "cases": 100,
+      "prior": { "dog": 14, "cat": 12 },
+      "symptoms": {
+        "itching": 90, "visible_parasites": 80, "red_skin": 55, "hair_loss": 35, "pale_gums": 5
+      }
+    },
+    {
+      "id": "mange",
+      "name": "Ghẻ (Demodex, Sarcoptes)",
+      "urgency": 2,
+      "advice": "Cần bác sĩ cạo da soi kính để xác định loại ghẻ và kê thuốc đặc trị.",
+      "cases": 100,
+      "prior": { "dog": 6, "cat": 3 },
+      "symptoms": {
+        "itching": 85, "hair_loss": 80, "red_skin": 80, "head_shaking": 15, "circular_lesions": 10
+      }
+    },
+    {
+      "id": "otitis",
+      "name": "Viêm tai",
+      "urgency": 2,
+      "advice": "Không tự ngoáy sâu vào tai. Nên đi khám để được vệ sinh và nhỏ thuốc đúng cách.",
+      "cases": 100,
+      "prior": { "dog": 10, "cat": 7 },
+      "symptoms": {
+        "head_shaking": 85, "ear_odor_discharge": 85, "itching": 50, "red_skin": 20, "lethargy": 10
+      }
+    },
+    {
+      "id": "kennel_cough",
+      "name": "Ho cũi (viêm khí phế quản truyền nhiễm)",
+      "urgency": 2,
+      "advice": "Giữ ấm, tránh tiếp xúc chó khác. Nên đi khám nếu ho kéo dài hoặc kèm sốt, bỏ ăn.",
+      "cases": 100,
+      "prior": { "dog": 7 },
+      "symptoms": {
+        "cough": 95, "nasal_discharge": 40, "sneezing": 30, "lethargy": 25, "fever": 20,
+        "loss_appetite": 20, "eye_discharge": 15
+      }
+    },
+    {
+      "id": "feline_uri",
+      "name": "Viêm đường hô hấp trên ở mèo",
+      "urgency": 2,
+      "advice": "Lau sạch mắt mũi, giữ ấm, cho ăn thức ăn có mùi thơm. Nên đi khám nếu mèo bỏ ăn.",
+      "cases": 100,
+      "prior": { "cat": 12 },
+      "symptoms": {
+        "sneezing": 90, "nasal_discharge": 80, "eye_discharge": 75, "loss_appetite": 55, "lethargy": 50,
+        "fever": 45, "cough": 20, "drooling": 20
+      }
+    },
+    {
+      "id": "panleukopenia",
+      "name": "Giảm bạch cầu ở mèo",
+      "urgency": 3,
+      "advice": "Bệnh truyền nhiễm có tỷ lệ tử vong cao, nhất là mèo con. Đưa đi khám ngay.",
+      "cases": 100,
+      "prior": { "cat": 4 },
+      "symptoms": {
+        "lethargy": 95, "loss_appetite": 90, "vomiting": 85, "dehydration": 75, "diarrhea": 70,
+        "fever": 70, "abdominal_pain": 40, "bloody_diarrhea": 35, "pale_gums": 20
+      }
+    },
+    {
+      "id": "urinary",
+      "name": "Bệnh đường tiết niệu dưới (viêm bàng quang, tắc tiểu)",
+      "urgency": 3,
+      "advice": "Nếu thú cưng rặn mà không tiểu được, đó là cấp cứu. Đưa đi khám ngay trong ngày.",
+      "cases": 100,
+      "prior": { "dog": 4, "cat": 8 },
+      "symptoms": {
+        "frequent_urination": 80, "straining_urinate": 75, "blood_urine": 65, "abdominal_pain": 35,
+        "lethargy": 30, "loss_appetite": 30, "vomiting": 20
+      }
+    },
+    {
+      "id": "kidney",
+      "name": "Bệnh thận mạn",
+      "urgency": 2,
+      "advice": "Nên đi khám để xét nghiệm máu và nước tiểu, điều chỉnh chế độ ăn cho thận.",
+      "cases": 100,
+      "prior": { "dog": 3, "cat": 6 },
+      "symptoms": {
+        "increased_thirst": 80, "weight_loss": 70, "frequent_urination": 65, "loss_appetite": 65,
+        "lethargy": 60, "vomiting": 50, "dehydration": 45, "pale_gums": 20
+      }
+    },
+    {
+      "id": "poisoning",
+      "name": "Ngộ độc",
+      "urgency": 3,
+      "advice": "Không tự gây nôn. Mang theo thứ nghi là chất độc và đưa đi cấp cứu ngay.",
+      "cases": 100,
+      "prior": { "dog": 3, "cat": 3 },
+      "symptoms": {
+        "vomiting": 75, "drooling": 65, "lethargy": 65, "tremors": 55, "loss_appetite": 50,
+        "diarrhea": 45, "seizures": 40, "collapse": 30, "difficulty_breathing": 30, "pale_gums": 25,
+        "vomit_blood": 20
+      }
+    },
+    {
+      "id": "heatstroke",
+      "name": "Sốc nhiệt",
+      "urgency": 3,
+      "advice": "Đưa vào chỗ mát, lau nước mát (không dùng nước đá) và đưa đi cấp cứu ngay.",
+      "cases": 100,
+      "prior": { "dog": 3, "cat": 1 },
+      "symptoms": {
+        "heavy_panting": 95, "fever": 80, "lethargy": 70, "drooling": 65, "difficulty_breathing": 60,
+        "collapse": 50, "vomiting": 40, "diarrhea": 25, "seizures": 20
+      }
+    }
+  ]
+}
