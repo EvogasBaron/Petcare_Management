@@ -667,12 +667,3 @@ class _MedicalHistoryTab extends ConsumerWidget {
     );
   }
 }
-
-
-
-
-
-
-
-
-//
