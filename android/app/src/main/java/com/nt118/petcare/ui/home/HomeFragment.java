@@ -21,6 +21,7 @@ import com.nt118.petcare.data.repository.ApiCaller;
 import com.nt118.petcare.data.repository.Resource;
 import com.nt118.petcare.databinding.FragmentHomeBinding;
 import com.nt118.petcare.ui.common.Rows;
+import com.nt118.petcare.ui.diagnosis.DiagnosisActivity;
 import com.nt118.petcare.ui.main.MainActivity;
 import com.nt118.petcare.ui.pet.PetEditActivity;
 import com.nt118.petcare.util.DateUtils;
@@ -52,6 +53,7 @@ public class HomeFragment extends Fragment {
 
         b.btnBook.setOnClickListener(v -> ((MainActivity) requireActivity()).selectTab(R.id.nav_clinics));
         b.btnAddPet.setOnClickListener(v -> startActivity(new Intent(requireContext(), PetEditActivity.class)));
+        b.btnDiagnose.setOnClickListener(v -> startActivity(new Intent(requireContext(), DiagnosisActivity.class)));
         b.swipe.setOnRefreshListener(this::load);
 
         summary.observe(getViewLifecycleOwner(), res -> {

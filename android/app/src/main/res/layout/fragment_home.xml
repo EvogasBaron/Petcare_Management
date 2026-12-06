@@ -143,6 +143,14 @@
                     android:text="➕ Thêm thú cưng" />
             </LinearLayout>
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDiagnose"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="4dp"
+                android:text="@string/diagnosis_shortcut" />
+
             <TextView
                 style="@style/TextAppearance.PetCare.Section"
                 android:layout_width="wrap_content"
