@@ -1,4 +1,4 @@
-/**
+/*
  * TEST TÍCH HỢP ĐỒNG THỜI cho ★1 – cần PostgreSQL đã seed.
  * Chạy:  INTEGRATION=1 DATABASE_URL=postgres://... node --test test/concurrency.test.js
  *
